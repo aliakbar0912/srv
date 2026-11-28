@@ -27,7 +27,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
+ENV PORT=2572
 ENV HOSTNAME=0.0.0.0
 
 COPY --from=build /app/node_modules ./node_modules
@@ -38,6 +38,6 @@ COPY --from=build /app/next.config.ts ./next.config.ts
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s \
-  CMD node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:2572/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["./node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "3000"]
+CMD ["./node_modules/.bin/next", "start", "-H", "0.0.0.0", "-p", "2572"]
