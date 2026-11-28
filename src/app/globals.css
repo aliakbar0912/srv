@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-base: var(--maus-bg);
+  --color-surface: var(--maus-surface);
+  --color-raised: var(--maus-raised);
+  --color-line: var(--maus-line);
+  --color-ink: var(--maus-ink);
+  --color-muted: var(--maus-muted);
+  --color-mint: var(--maus-mint);
+  --color-onmint: var(--maus-onmint);
+  --color-rose: var(--maus-rose);
+  --color-amber: var(--maus-amber);
+}
+
+/* dark-first premium theme */
+:root,
+[data-theme="dark"] {
+  --maus-bg: #0a0a0c;
+  --maus-surface: #141417;
+  --maus-raised: #1b1b1f;
+  --maus-line: #26262b;
+  --maus-ink: #e9eaee;
+  --maus-muted: #8c8f99;
+  --maus-mint: #34d399;
+  --maus-onmint: #04120c;
+  --maus-rose: #f43f5e;
+  --maus-amber: #f59e0b;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --maus-bg: #f4f5f7;
+  --maus-surface: #ffffff;
+  --maus-raised: #eceef1;
+  --maus-line: #d9dbe0;
+  --maus-ink: #17181c;
+  --maus-muted: #5c6068;
+  --maus-mint: #0b8f62;
+  --maus-onmint: #ffffff;
+  --maus-rose: #d81b4c;
+  --maus-amber: #b45309;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--maus-bg);
+  color: var(--maus-ink);
+}
+
+body {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--maus-mint) 30%, transparent);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--maus-line);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--maus-muted);
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--maus-mint);
+  outline-offset: 2px;
+}
+
+/* gentle blinking for live/streaming indicators */
+@keyframes maus-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.animate-blink {
+  animation: maus-blink 1.4s ease-in-out infinite;
+}
